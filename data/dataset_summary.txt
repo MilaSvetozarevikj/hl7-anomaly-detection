@@ -1,0 +1,21 @@
+Messages: 20000
+Valid:    15080 (75.4%)
+Invalid:  4920 (24.6%)
+
+By message type:
+  ADT^A01      6736
+  ADT^A08      4862
+  ORU^R01      8402
+
+By error type (count per split):
+  error_type          train    val   test  total
+  none                10556   2262   2262  15080
+  missing_required      418     89     89    596
+  bad_date_format       444     95     95    634
+  invalid_code          442     94     94    630
+  segment_order         441     95     95    631
+  truncated             417     90     90    597
+  bad_delimiter         412     88     88    588
+  inconsistent          437     93     93    623
+  out_of_range          435     93     93    621
+  TOTAL               14002   2999   2999  20000

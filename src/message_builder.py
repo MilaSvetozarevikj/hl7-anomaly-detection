@@ -12,7 +12,7 @@ Run the demo:
     python src/message_builder.py
 """
 import random
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 
 from faker import Faker
 
@@ -35,6 +35,13 @@ LAB_TESTS = {
 }
 
 MESSAGE_TYPES = ["ADT^A01", "ADT^A08", "ORU^R01"]
+
+# Fixed date ranges. Faker's defaults depend on today's date ("now"),
+# which would give a different dataset every day even with the same seed.
+MESSAGE_PERIOD_START = datetime(2025, 1, 1)
+MESSAGE_PERIOD_END = datetime(2026, 12, 1)
+BIRTH_DATE_START = date(1930, 1, 1)
+BIRTH_DATE_END = date(2026, 1, 1)
 
 def field_index(segment_name, field_number):
     """
@@ -99,7 +106,7 @@ class MessageBuilder:
             "mrn": f"MRN{self.random.randint(1_000_000, 9_999_999)}",
             "family_name": self.fake.last_name(),
             "given_name": given_name,
-            "birth_date": self.fake.date_of_birth(minimum_age=0, maximum_age=95),
+            "birth_date": self.fake.date_between(start_date=BIRTH_DATE_START, end_date=BIRTH_DATE_END),
             "sex": sex,
             "street": self.fake.street_address(),
             "city": self.fake.city(),
@@ -182,7 +189,7 @@ class MessageBuilder:
         })
 
     def build_adt(self, trigger_event):
-        sent_at = self.fake.date_time_between(start_date="-2y", end_date="now")
+        sent_at = self.fake.date_time_between(start_date=MESSAGE_PERIOD_START, end_date=MESSAGE_PERIOD_END)
         patient = self.new_patient()
         return [
             self.msh("ADT", trigger_event, sent_at),
@@ -192,7 +199,7 @@ class MessageBuilder:
         ]
 
     def build_oru(self):
-        sent_at = self.fake.date_time_between(start_date="-2y", end_date="now")
+        sent_at = self.fake.date_time_between(start_date=MESSAGE_PERIOD_START, end_date=MESSAGE_PERIOD_END)
         observed_at = sent_at - timedelta(minutes=self.random.randint(10, 600))
         patient = self.new_patient()
         segments = [
