@@ -1,0 +1,55 @@
+{
+  "rules": {
+    "precision": 1.0,
+    "recall": 0.7381275440976933,
+    "f1": 0.849336455893833,
+    "pr_auc": 0.8024823290260028,
+    "tp": 544,
+    "fp": 0,
+    "fn": 193,
+    "tn": 2262,
+    "localization_accuracy": 1.0
+  },
+  "random_forest_test": {
+    "precision": 0.9916201117318436,
+    "recall": 0.9633649932157394,
+    "f1": 0.9772883688919477,
+    "pr_auc": 0.998473880577123,
+    "tp": 710,
+    "fp": 6,
+    "fn": 27,
+    "tn": 2256
+  },
+  "random_forest_val": {
+    "precision": 0.9985994397759104,
+    "recall": 0.9674355495251018,
+    "f1": 0.9827705031013094,
+    "pr_auc": 0.9989446589093667,
+    "tp": 713,
+    "fp": 1,
+    "fn": 24,
+    "tn": 2261
+  },
+  "recall_per_error_type": {
+    "rules": {
+      "missing_required": 0.7078651685393258,
+      "bad_date_format": 1.0,
+      "invalid_code": 1.0,
+      "segment_order": 1.0,
+      "truncated": 1.0,
+      "bad_delimiter": 1.0,
+      "inconsistent": 0.20430107526881722,
+      "out_of_range": 0.0
+    },
+    "random_forest": {
+      "missing_required": 1.0,
+      "bad_date_format": 1.0,
+      "invalid_code": 0.9893617021276596,
+      "segment_order": 1.0,
+      "truncated": 1.0,
+      "bad_delimiter": 1.0,
+      "inconsistent": 0.8172043010752689,
+      "out_of_range": 0.9032258064516129
+    }
+  }
+}
